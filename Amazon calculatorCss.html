@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+		<title>Amazon Calculator</title>
+		
+  <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+  <script>eruda.init();</script>
+		
+		<style>
+ 		     body { 
+ 		      		  font-family:Arial;
+ 		     }
+ 		     
+		       /* this is the code that  has changed the appearance ofbthe subscribe button*/
+		       .subscribe-button{
+		        		     border:none;
+		        		     background-color: black;
+		        		     color:white;
+		        		     padding:10px 15px 10px 15px;
+		        		     font-weight:bold;
+		        		     border-radius:50px;
+		        		     cursor:pointer;	
+		        		     margin-bottom:30px;
+		        }
+ 		     .is-subscribed{
+ 		      		     background-color: rgb(240,240,240);
+ 		      		     color:black;
+ 		     }
+ 		     .cost-input {
+ 		      		  font-size:15px;
+ 		      		  padding:10px;
+ 		      		 /*so this is a padding short
+ 		      		  cut that uts the dame sace on every side*/
+ 		     }
+ 		    .calculate-button  {
+ 		     		  background-color:green;
+ 		     		  color: white;
+ 		     		  border:none;
+ 		     		  font-size:15px;
+ 		     		  padding:12px 15px;
+ 		     		  cursor:pointer;
+ 		    }
+		
+		</style>
+		
+
+</head>
+<body>
+ 		     <!--ths is the subscribe buttonbpart so
+ 		     we need to be sure with the YouTube part of 
+ 		     this website-->
+		<p>
+				YouTube Subscribe Button
+		</p>
+		<button class = "subscribe-button" onclick="
+		 		  
+		 		     subscribe();"
+				>
+				Subscribe
+		</button>
+		<p>
+				AMAZON SHIPPING CALCULATOR 
+		</p>
+		<p>
+				Orders under $40 =  +$10 shipping<br><br>
+	
+				Orders over  $50 =  FREE shipping 
+		</p>
+		  
+		<input placeholder="cost of your order" class="js-cost-input cost-input" onkeydown = "
+				      onKeydown(event);
+				">
+ 
+		<button class ='calculate-button' onclick="
+				    calculateTotal();
+					">
+				CALCULATE
+		</button>
+		<p class = "js-cost"></p>
+		<script>
+		   // here the event obkect has been used as a parameter and variable 
+		     function onKeydown(event)  {
+		     		  if (event.key === 'Enter') { calculateTotal();}
+		     }
+		
+		
+		
+		
+     		function calculateTotal() {
+				      const inputElement = document.querySelector('.js-cost-input');
+     				 //console.log(inputElement.value);
+     				 /*This should be forced to be a number because the value in the inputbis always a string*/  
+     				   let cost = Number( inputElement.value);
+     				   
+     				
+     				   if (cost < 40){
+     				   		   cost = cost + 10	;
+     				   		   console.log(cost);
+     				   		
+     				      }
+     				   		// cost ahould be shown after adding the shipping price 
+     				   		document.querySelector('.js-cost')
+     				           .innerHTML = `Total cost: $ ${cost}`;
+     				   console.log(cost);
+     				  // console.log(typeof cost);
+     				
+                                		}
+ 		     function subscribe() {
+  const buttonElement = document.querySelector('.subscribe-button');
+
+  if (buttonElement.innerText === 'Subscribe') {
+    buttonElement.innerHTML = 'Subscribed';
+    buttonElement.classList.add('is-subscribed');
+   		 // alert('Thank u for subscribing to our channel, from now on u are going to be notified about our latest videos');
+   		   // This is to guve a pop up of the thanking message
+  } else {
+    buttonElement.innerHTML = 'Subscribe';
+    buttonElement.classList.remove('is-subscribed');
+  //	alert('We are to Miss you.but if u pressed this with by mistake youbcan still subcribe again');
+  }
+                               }
+ 		   /*  function subscribe() {
+ 		      		     buttonElement.classList.add('is-subscribed');
+ 		     }
+ 		   */
+		    
+		
+		</script>
+</body>
+</html>
